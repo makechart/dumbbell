@@ -154,3 +154,15 @@ mctest.suite {
   # 漸層 id 每次都不同
   normalize: [[/dumbbell-[a-z0-9]+/g, 'dumbbell-ID']]
 }
+
+# 樣式預設集 ( mod.styles ): 直接拿 mod 裡的 config 套, 跟網站一樣只合併部分設定
+style = (id) -> (c) ->
+  c.config c.mod.styles.find(-> it.id == id).config
+  c.resize!
+  c.render!
+mctest.suite {
+  data, size: [560, 360]
+  normalize: [[/dumbbell-[a-z0-9]+/g, 'dumbbell-ID']]
+  cases: <[default change gradient hollow table minimal]>.map (id) ->
+    name: "style-#id", data: \base, steps: [style(id)]
+}

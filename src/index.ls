@@ -1,6 +1,6 @@
 module.exports =
   pkg:
-    name: 'dumbbell', version: '0.0.1'
+    name: 'dumbbell', version: '0.0.7'
     # lite: 不帶 d3 的 base. 補間走 chart.anim, 可以逐格錄影 ( 見 @plotdb/chart utils/anim )
     extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     dependencies: []
@@ -328,6 +328,39 @@ mod = ({context, t}) ->
       start: {key: "2023"}
       end: {key: "2024"}
 
+  # 樣式預設集: 網站先把設定重設成預設值, 再深度合併 config. 所以只寫跟預設不同的部分
+  styles:
+    * id: \default, name: {en: "Default", "zh-TW": "預設"}, config: {}
+    # 連接線依增減上色, 差值排成一欄, 依差值排序
+    * id: \change, name: {en: "Up and down", "zh-TW": "漲跌"}
+      config:
+        line: {mode: \delta, width: 3, opacity: 0.85}
+        delta: {show: true, position: \column}
+        sort: {field: \diff, dir: \desc}
+    # 粗的漸層線, 從起點的顏色漸變到終點的顏色
+    * id: \gradient, name: {en: "Gradient", "zh-TW": "漸層"}
+      config:
+        line: {mode: \gradient, width: 5, opacity: 0.9}
+        dot: {size: 7}
+    # 空心圓圈, 每列一條虛線導引, 不畫數值格線
+    * id: \hollow, name: {en: "Hollow", "zh-TW": "空心"}
+      config:
+        dot: {style: \hollow, size: 6}
+        line: {opacity: 0.45}
+        grid: {value: false, category: true, dash: 2, opacity: 0.25}
+    # 斑馬紋的表格風: 不畫數值格線, 差值排成一欄
+    * id: \table, name: {en: "Striped rows", "zh-TW": "斑馬紋"}
+      config:
+        row: {stripe: true, padding: 0.2}
+        grid: {value: false}
+        delta: {show: true, position: \column, color: \currentColor}
+    # 極簡: 沒有格線與數值標籤, 細線小點
+    * id: \minimal, name: {en: "Minimal", "zh-TW": "極簡"}
+      config:
+        label: {show: false}
+        grid: {value: false}
+        dot: {size: 4.5}
+        line: {width: 1.5, opacity: 0.5}
   config: do ->
     c = chart.utils.config.from {
       preset: \default, legend: \legend, tip: \tip
