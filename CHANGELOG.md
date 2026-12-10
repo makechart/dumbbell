@@ -1,5 +1,12 @@
 # Change Logs
 
+## v0.0.7
+
+ - add style presets ( `mod.styles` ): default, change ( 漲跌 ), gradient ( 漸層 ), hollow ( 空心 ), table ( 斑馬紋 ), minimal ( 極簡 )
+ - update the empty-data snapshots: the chart core now writes "No data to show" when there is no data
+ - sync `pkg.version` in the module with `package.json`
+
+
 ## v0.0.6
 
  - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
